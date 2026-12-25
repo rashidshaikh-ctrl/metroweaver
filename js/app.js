@@ -18,12 +18,16 @@ const state = app.state = {
   home, pos: home.slice(), barriers: buildBarriers(city), rivers: [], budget: 80, lines: [[], [], []]
 };
 
-app.redraw = () => draw($('map'), state, app.view, { route: app.route });
+app.redraw = () => draw($('map'), state, app.view, { route: app.tab === 'route' ? app.route : null });
+app.snapshot = () => { app.before = app.m; };
 app.changed = () => {
   const t0 = performance.now();
   const m = evaluate(state);
   const r = trip(state, +$('from').value, +$('to').value);
-  app.route = r.path;
+  app.route = { from: +$('from').value, to: +$('to').value, path: r.path };
+  app.m = m;
+  const d = (now, old, unit) => `${now - old >= 0 ? '+' : ''}${(now - old).toFixed(1)} ${unit}`;
+  $('delta').textContent = app.before ? `Last change: time ${d(m.time, app.before.time, 'min')}, track ${d(m.used, app.before.used, 'km')}` : '';
   app.redraw();
   const ms = performance.now() - t0;
   $('time').textContent = m.time.toFixed(1) + ' min';
@@ -33,7 +37,7 @@ app.changed = () => {
   $('share').textContent = Math.round(m.share * 100) + '%';
   $('unserved').textContent = m.unserved.length;
   $('unservedNames').textContent = m.unserved.map(i => state.names[i]).join(', ') || 'None';
-  $('status').textContent = `Recalculated and redrawn in ${ms.toFixed(1)} ms`;
+  $('status').textContent = (m.used > state.budget ? 'Over budget. ' : '') + `Recalculated and redrawn in ${ms.toFixed(1)} ms`;
   const steps = r.path.filter((n, i) => i && n.l !== r.path[i - 1].l).map(n => `change to Line ${n.l + 1} at ${state.names[n.s]}`);
   $('route').textContent = r.path.length
     ? `${r.time.toFixed(0)} min, ${r.changes} change(s). Board Line ${r.path[0].l + 1} at ${state.names[r.path[0].s]}; ${steps.concat('leave at ' + state.names[r.path.at(-1).s]).join('; ')}. By road: ${r.road.toFixed(0)} min.`
@@ -53,23 +57,35 @@ for (const id of ['from', 'to']) {
 $('from').value = state.names.indexOf('Arnala');
 $('to').value = state.names.indexOf('Mira Road E');
 
-document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
-  app.mode = b.dataset.mode;
-  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
-});
-$('budget').oninput = e => { state.budget = +e.target.value; $('budgetValue').textContent = state.budget; app.changed(); };
+const HELP = { move: 'Drag a station dot. The lines, routes and numbers follow it.', draw: 'Tap stations in order. Tap a station again to remove it.', river: 'Drag across the map. Tracks go round the river or need a bridge.' };
+function setMode(mode) {
+  app.mode = mode; $('modeHelp').textContent = HELP[mode];
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode));
+}
+function setTab(tab) {
+  app.tab = tab;
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tab === tab));
+  document.querySelectorAll('[data-panel]').forEach(x => x.hidden = x.dataset.panel !== tab);
+  $('mapView').hidden = tab === 'compare'; $('compareView').hidden = tab !== 'compare';
+  if (tab !== 'design') setMode('move');
+  tab === 'compare' ? compare() : app.redraw();
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll('[data-tab], [data-go]').forEach(b => b.onclick = () => setTab(b.dataset.tab || b.dataset.go));
+$('drawOwn').onclick = () => { setTab('design'); setMode('draw'); };
+$('budget').oninput = e => { app.snapshot(); state.budget = +e.target.value; $('budgetValue').textContent = state.budget; app.changed(); };
 // The designer runs only when this button is pressed.
 $('design').onclick = () => {
   $('design').disabled = true; $('design').textContent = 'Designing…';
   setTimeout(() => {
-    state.lines = design(state); app.kind = 'auto';
+    app.snapshot(); state.lines = design(state); app.kind = 'auto';
     $('design').disabled = false; $('design').textContent = 'Auto-design 3 lines';
-    app.changed();
+    app.changed(); setTab('design');
   }, 30);
 };
-$('clear').onclick = () => { state.lines = [[], [], []]; app.kind = 'hand'; app.changed(); };
-$('undoRiver').onclick = () => { state.rivers.pop(); app.changed(); };
-$('reset').onclick = () => { state.pos = state.home.slice(); app.changed(); };
+$('clear').onclick = () => { app.snapshot(); state.lines = [[], [], []]; app.kind = 'hand'; app.changed(); };
+$('undoRiver').onclick = () => { app.snapshot(); state.rivers.pop(); app.changed(); };
+$('reset').onclick = () => { app.snapshot(); state.pos = state.home.slice(); app.changed(); };
 $('zoomIn').onclick = () => app.zoom(1.25);
 $('zoomOut').onclick = () => app.zoom(0.8);
 $('fit').onclick = () => { app.view = fit($('map'), state.pos); app.redraw(); };
@@ -88,8 +104,7 @@ function listLayouts() {
   compare();
 }
 function compare() {
-  $('compare').hidden = !app.layouts.length;
-  if (!app.layouts.length) return;
+  if (!app.layouts.length) { $('table').innerHTML = '<tr><td>Save a layout from the Metrics tab first.</td></tr>'; return; }
   const rows = [['Average travel time (min)', m => m.time.toFixed(1), m => m.time], ['Average train changes', m => m.changes.toFixed(2), m => m.changes],
     ['Track used / budget (km)', (m, l) => `${m.used.toFixed(1)} / ${l.budget}`], ['Areas not covered', m => m.unserved.length, m => m.unserved.length],
     ['Overall score (lower is better)', m => m.score.toFixed(1), m => m.score]];
@@ -103,6 +118,7 @@ function compare() {
 }
 $('save').onclick = () => {
   if (!state.lines.some(l => l.length > 1)) { $('status').textContent = 'Draw or design a line before saving.'; return; }
+  $('status').textContent = 'Layout saved. Open Compare to see it.';
   const copy = structuredClone({ lines: state.lines, pos: state.pos, rivers: state.rivers, budget: state.budget });
   app.layouts.push({ ...copy, name: `${app.layouts.length + 1}. ${app.kind}, ${state.budget} km` });
   store.set('mw-layouts', app.layouts); $('left').replaceChildren(); $('right').replaceChildren(); listLayouts();
@@ -116,4 +132,6 @@ control($('map'), app);
 app.view = fit($('map'), state.pos);
 app.changed();
 listLayouts();
+setMode('move');
+setTab('map');
 addEventListener('resize', () => { app.redraw(); compare(); });

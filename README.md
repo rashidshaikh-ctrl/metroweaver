@@ -1,29 +1,23 @@
-Tech Stack & Reasons
+# MetroWeaver
+Design 3 metro lines for Vasai-Virar and Mira-Bhayandar within a track budget.
 
-Frontend & UI — HTML5, CSS3, JavaScript (ES6+)
+**Live demo:** https://YOUR-USERNAME.github.io/metroweaver/
 
-Lightweight with zero build step. Directly recommended in the project brief, and makes the codebase easy to debug and explain during the viva.
+## Run it
+`python3 -m http.server` in this folder, then open http://localhost:8000.
+GitHub: Settings > Pages > Deploy from a branch > main, / (root).
 
-Interactive 2D Map — HTML5
+## Rules of the model (edit `RULES` in `js/graph.js`)
+- Metro 33 km/h + 0.5 min per stop, 4 min first wait, 6 min per train change.
+- Walk at 4.5 km/h up to 1.2 km, otherwise feeder at 15 km/h + 5 min.
+- Direct road trip: 1.3 x distance at 18 km/h + 5 min. A trip uses whichever is faster.
+- Barrier penalty (extra km): river, creek or coast 2, forest 3, railway 0.5, highway 0.3.
+- A drawn river: track goes round one end if shorter, otherwise a bridge (+2 km).
+- An area is covered if a station on a line is within 2 km (barriers included).
+- Averages are weighted by the population at both ends.
+- Score = average time + 2 x average changes + 40 x share of people not covered.
 
-Every station, river, and metro line is a real DOM element—making drag-and-drop, hover tooltips, click selection, and crisp scaling at any screen size straightforward.
-
-Graph & Algorithms — Pure JavaScript
-
-Adjacency list, modified Dijkstra's algorithm, and 2D line-segment intersection math written from scratch without relying on heavy external libraries.
-
-Data Storage — JSON (city-data.json) + localStorage
-
-Human-readable and easy to hand-build with real city neighborhoods, while localStorage lets users save layouts for side-by-side comparison.
-
-Version Control — Git & GitHub
-
-Keeps development organized with clean feature branches (main, feat/map-ui, feat/dijkstra, feat/auto-designer).
-
-Hosting — GitHub Pages
-
-Free, instant live demo hosting deployed straight from the main branch at rashidshaikh-ctrl.github.io/metroweaver.
-
-Dev Tools — VS Code, Live Server, Chrome DevTools
-
-Enables local testing without CORS errors and accurate performance.now() timing to prove live recalculation speed.
+## Limits
+- Barrier lines are joined from a few sample points, so they are approximate.
+- Many populations are estimates and some areas overlap (see `data/city-data.json`).
+- The designer is a heuristic: a good layout, not a proven best one.
