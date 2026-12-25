@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetroWeaver: Vasai-Virar to Mira-Bhayandar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>MetroWeaver</h1>
+    <nav>
+      <button data-tab="map">Map</button><button data-tab="design">Design</button><button data-tab="metrics">Metrics</button><button data-tab="route">Route</button><button data-tab="compare">Compare</button>
+    </nav>
+    <button id="theme">Light / Dark</button>
+  </header>
+  <main>
+    <div class="card mapbox">
+      <div id="mapView">
+        <canvas id="map" aria-label="Metro map"></canvas>
+        <div class="zoom"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fit">Fit</button></div>
+        <details class="legend" open><summary>Legend</summary><ul>
+          <li class="l1">Line 1</li><li class="l2">Line 2</li><li class="l3">Line 3</li>
+          <li class="dot">Station</li><li class="dot lone">Not on a line</li><li class="bridge">Bridge</li>
+          <li class="w">River / sea</li><li class="f">Protected forest</li><li class="h">Highway</li>
+          <li class="r">Railway</li><li class="s">Local link (illustrative)</li><li class="t">Selected trip</li>
+        </ul></details>
+      </div>
+      <div id="compareView" class="pair" hidden>
+        <label>Layout A<select id="left"></select><canvas id="leftMap"></canvas></label>
+        <label>Layout B<select id="right"></select><canvas id="rightMap"></canvas></label>
+      </div>
+    </div>
+    <aside class="card">
+      <section data-panel="map">
+        <h2>Set your budget</h2><p>Choose how much track you can build, then let the tool propose 3 lines.</p>
+        <label>Track budget <b class="big"><span id="budgetValue">80</span> km</b><input id="budget" type="range" min="30" max="150" value="80"></label>
+        <button id="drawOwn">Draw lines myself</button>
+        <button id="design" class="primary foot">Auto-design 3 lines</button>
+      </section>
+      <section data-panel="design">
+        <h2>Edit the network</h2><p id="modeHelp"></p>
+        <div class="row"><button data-mode="move">Move station</button><button data-mode="draw">Draw line</button><button data-mode="river">Add river</button></div>
+        <label>Line to draw<select id="line"><option value="0">Line 1 (red)</option><option value="1">Line 2 (green)</option><option value="2">Line 3 (purple)</option></select></label>
+        <div class="row"><button id="clear">Clear lines</button><button id="undoRiver">Undo river</button><button id="reset">Reset stations</button></div>
+        <button class="primary foot" data-go="metrics">See the metrics</button>
+      </section>
+      <section data-panel="metrics">
+        <h2>How good is it?</h2><p>Updates every time the map changes.</p>
+        <dl>
+          <dt>Average travel time</dt><dd id="time"></dd>
+          <dt>Average train changes</dt><dd id="changes"></dd>
+          <dt>Track used / budget</dt><dd id="used"></dd>
+          <dt>Trips using metro</dt><dd id="share"></dd>
+          <dt>Areas not covered</dt><dd id="unserved"></dd>
+          <dt>Network score (lower is better)</dt><dd id="score"></dd>
+        </dl>
+        <p id="lineKm"></p><p id="unservedNames"></p>
+        <p>Time: population-weighted, faster of metro or road. Changes: metro trips only. Not covered: no served station within 2 km. Score = time + 2 × changes × metro share + 40 × uncovered population share.</p>
+        <button id="save" class="primary foot">Save layout for comparison</button>
+      </section>
+      <section data-panel="route">
+        <h2>Fastest route</h2><p>Pick two places. The route on the map updates as you edit.</p>
+        <label>From (A)<select id="from"></select></label>
+        <label>To (B)<select id="to"></select></label>
+        <p id="route" class="result"></p>
+      </section>
+      <section data-panel="compare">
+        <h2>Compare layouts</h2><p>Each saved layout keeps its own lines, stations, rivers and budget.</p>
+        <table id="table"></table>
+        <button id="forget">Delete saved layouts</button>
+      </section>
+      <footer><p id="delta"></p><p id="status" role="status"></p></footer>
+    </aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

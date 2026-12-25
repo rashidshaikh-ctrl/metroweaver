@@ -1,0 +1,990 @@
+{
+  "metadata": {
+    "title": "Geographic, Demographic, and Physical Barrier Dataset for Vasai-Virar & Mira-Bhayandar Localities",
+    "region": "Palghar & Thane Districts, Mumbai Metropolitan Region (MMR), Maharashtra, India",
+    "as_of_date": "2026-12-25",
+    "coordinate_system": "WGS84 (Decimal Degrees)",
+    "municipal_census_2011_anchors": {
+      "VVMC": {
+        "population": 1222390,
+        "area_km2": 319.39
+      },
+      "MBMC": {
+        "population": 809378,
+        "area_km2": 79.4
+      }
+    },
+    "note": "Populations with 'is_estimate': true are modeled sublocality/locality figures (e.g., GeoIQ) or ward-level estimates. Avoid summing all 24 entries because smaller sublocalities are geographically nested inside larger East/West zones. Barrier points represent key sample coordinates along major creeks, rivers, rail corridors, highways, and protected forest fringes."
+  },
+  "locations": [
+    {
+      "name": "Global City",
+      "sub_region": "Virar West (VVMC)",
+      "position": {
+        "latitude": 19.4615,
+        "longitude": 72.796
+      },
+      "population": {
+        "value": 30461,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 2.1,
+        "census_2011": null,
+        "notes": "GeoIQ sublocality estimate (density ~14,477/km²; Rustomjee & Evershine township)."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Virar-Churchgate)",
+          "barrier_points": [
+            { "lat": 19.455, "lng": 72.8118 },
+            { "lat": 19.462, "lng": 72.813 },
+            { "lat": 19.47, "lng": 72.8145 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Agashi/Arnala Coastal Creeklets & Arabian Sea Marshlands",
+          "barrier_points": [
+            { "lat": 19.4625, "lng": 72.765 },
+            { "lat": 19.458, "lng": 72.768 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps (Global City, Virar West)",
+        "population": "GeoIQ Sublocality Demographics (https://geoiq.io/places/Global-City,-Virar-West/9zP0fEI2Vl)",
+        "barriers": "Vasai-Virar City Municipal Corporation (VVCMC) CDP & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Arnala",
+      "sub_region": "Virar West Coastal Belt (VVMC)",
+      "position": {
+        "latitude": 19.4661,
+        "longitude": 72.7422
+      },
+      "population": {
+        "value": 13170,
+        "year": 2011,
+        "is_estimate": false,
+        "geoiq_estimate": 9434,
+        "geoiq_area_km2": 3.08,
+        "island_census_2011": 2566,
+        "notes": "Mainland Arnala village Census 2011 is 13,170 (6,727 M / 6,443 F); separate Arnala Fort Island (INMH005) Census 2011 is 2,566 (1,297 M / 1,269 F). GeoIQ sublocality polygon estimates 9,434."
+      },
+      "barriers": [
+        {
+          "type": "river",
+          "name": "Vaitarna River Estuary (Northern Boundary)",
+          "barrier_points": [
+            { "lat": 19.478, "lng": 72.735 },
+            { "lat": 19.482, "lng": 72.752 },
+            { "lat": 19.485, "lng": 72.775 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Arnala Sea Channel (separating Arnala Fort Island from mainland)",
+          "barrier_points": [
+            { "lat": 19.465, "lng": 72.733 },
+            { "lat": 19.468, "lng": 72.736 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "NCSCM DWIEP Island Database & OpenStreetMap",
+        "population": "Census of India 2011 via NCSCM (https://dwiep.ncscm.res.in/Island/IslandDetails/INMH005), Wikipedia Thane District Villages Table, and GeoIQ (https://geoiq.io/places/Arnala,-Virar-West/KF5ccGx9ID)",
+        "barriers": "VVSR Development Plan & NCSCM"
+      }
+    },
+    {
+      "name": "Agashi",
+      "sub_region": "Virar West (VVMC)",
+      "position": {
+        "latitude": 19.459,
+        "longitude": 72.768
+      },
+      "population": {
+        "value": 27762,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": 14050,
+        "baseline_estimate": 32000,
+        "notes": "GeoIQ sublocality estimate is 27,762; baseline ward estimate was 32,000. Census 2011 village count was 14,050 (7,148 M / 6,902 F)."
+      },
+      "barriers": [
+        {
+          "type": "river",
+          "name": "Vaitarna River (North)",
+          "barrier_points": [
+            { "lat": 19.485, "lng": 72.775 },
+            { "lat": 19.488, "lng": 72.79 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Bolij/Agashi Coastal Creeks & Salt Pans",
+          "barrier_points": [
+            { "lat": 19.452, "lng": 72.758 },
+            { "lat": 19.445, "lng": 72.762 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / GeoNames",
+        "population": "GeoIQ (https://geoiq.io/places/Agashi,-Virar-West/q6ysWKRAea) & Census 2011 via Wikipedia Thane District Villages Table",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Chandansar",
+      "sub_region": "Virar East (VVMC)",
+      "position": {
+        "latitude": 19.4595,
+        "longitude": 72.828
+      },
+      "population": {
+        "value": 32706,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 9.47,
+        "baseline_estimate": 45000,
+        "census_2011": null,
+        "notes": "GeoIQ locality estimate (density ~3,455/km²); earlier baseline estimate was 45,000."
+      },
+      "barriers": [
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.455, "lng": 72.858 },
+            { "lat": 19.465, "lng": 72.8595 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Tungareshwar Wildlife Sanctuary / Eastern Hill Forest Fringe",
+          "barrier_points": [
+            { "lat": 19.455, "lng": 72.868 },
+            { "lat": 19.462, "lng": 72.872 }
+          ]
+        },
+        {
+          "type": "railway",
+          "name": "Western Railway Line (West of Chandansar)",
+          "barrier_points": [
+            { "lat": 19.455, "lng": 72.8118 },
+            { "lat": 19.462, "lng": 72.813 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "GeoIQ (https://geoiq.io/places/Chandansar/eHINK4IGOH) & VVMC Baseline Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Virar East",
+      "sub_region": "Virar (VVMC)",
+      "position": {
+        "latitude": 19.455,
+        "longitude": 72.825
+      },
+      "population": {
+        "value": 112620,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 10.42,
+        "baseline_estimate": 240000,
+        "census_2011": null,
+        "notes": "GeoIQ locality polygon estimate (density ~10,811/km²). Earlier proportional baseline for greater Virar East was 240,000; difference likely reflects polygon boundaries excluding peripheral areas such as Chandansar and Naringi."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Western Boundary)",
+          "barrier_points": [
+            { "lat": 19.442, "lng": 72.811 },
+            { "lat": 19.455, "lng": 72.8118 },
+            { "lat": 19.468, "lng": 72.814 }
+          ]
+        },
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.445, "lng": 72.856 },
+            { "lat": 19.46, "lng": 72.859 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Tungareshwar Hill Forest & Pelhar Reserve",
+          "barrier_points": [
+            { "lat": 19.448, "lng": 72.87 },
+            { "lat": 19.46, "lng": 72.875 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia / GeoNames",
+        "population": "GeoIQ (https://geoiq.io/places/Virar-East/Qo0ojPMbnR) & VVMC Baseline Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Virar West",
+      "sub_region": "Virar (VVMC)",
+      "position": {
+        "latitude": 19.4559,
+        "longitude": 72.8015
+      },
+      "population": {
+        "value": 210000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated share of greater Virar urban area (no standalone GeoIQ total verified; includes sublocalities such as Global City 30,461, Dongarpada 17,574, and Virat Nagar 10,861)."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Eastern Boundary)",
+          "barrier_points": [
+            { "lat": 19.442, "lng": 72.811 },
+            { "lat": 19.455, "lng": 72.8118 },
+            { "lat": 19.468, "lng": 72.814 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Arabian Sea Coast & Coastal Wetlands (West)",
+          "barrier_points": [
+            { "lat": 19.445, "lng": 72.755 },
+            { "lat": 19.462, "lng": 72.75 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia / GeoNames",
+        "population": "VVMC Census 2011 Proportional Estimate & GeoIQ Sublocality Benchmarks",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Nalasopara W",
+      "sub_region": "Nalasopara (VVMC)",
+      "position": {
+        "latitude": 19.418,
+        "longitude": 72.808
+      },
+      "population": {
+        "value": 264035,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 35.87,
+        "baseline_estimate": 225000,
+        "pincode_401203_geoiq": 217684,
+        "census_2011": null,
+        "notes": "GeoIQ locality estimate is 264,035 (density ~7,360/km²); pincode 401203 (Sopara) alone is 217,684 across 24.75 km². Earlier baseline estimate was 225,000."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Eastern Boundary)",
+          "barrier_points": [
+            { "lat": 19.405, "lng": 72.818 },
+            { "lat": 19.418, "lng": 72.819 },
+            { "lat": 19.43, "lng": 72.815 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Sopara Creek & Salt Pans (South/West)",
+          "barrier_points": [
+            { "lat": 19.4, "lng": 72.79 },
+            { "lat": 19.412, "lng": 72.785 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "GeoIQ (https://geoiq.io/places/Nalasopara-West/OyA7KBioHY) & Pincode 401203 (https://geoiq.io/places/401203---Sopara/WwKlKhl7L5)",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Nalasopara E",
+      "sub_region": "Nalasopara (VVMC)",
+      "position": {
+        "latitude": 19.4154,
+        "longitude": 72.831
+      },
+      "population": {
+        "value": 338820,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 20.76,
+        "baseline_estimate": 360000,
+        "census_2011": null,
+        "notes": "GeoIQ locality estimate for high-density eastern residential belt (density ~16,319/km²); earlier baseline estimate was 360,000."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Western Boundary)",
+          "barrier_points": [
+            { "lat": 19.405, "lng": 72.818 },
+            { "lat": 19.418, "lng": 72.819 },
+            { "lat": 19.43, "lng": 72.815 }
+          ]
+        },
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.405, "lng": 72.852 },
+            { "lat": 19.42, "lng": 72.8535 },
+            { "lat": 19.435, "lng": 72.855 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Tungareshwar Wildlife Sanctuary (East of NH-48)",
+          "barrier_points": [
+            { "lat": 19.408, "lng": 72.875 },
+            { "lat": 19.422, "lng": 72.878 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / nalasoparaonline.in",
+        "population": "GeoIQ (https://geoiq.io/places/Nalasopara-East/DhK3ZjcAqh) & VVMC Baseline Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Waliv",
+      "sub_region": "Vasai East Industrial Belt (VVMC)",
+      "position": {
+        "latitude": 19.392,
+        "longitude": 72.848
+      },
+      "population": {
+        "value": 65000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Mixed industrial/residential ward estimate (Valiv-Gokhivare industrial zone; no standalone GeoIQ/Census polygon verified)."
+      },
+      "barriers": [
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.385, "lng": 72.851 },
+            { "lat": 19.398, "lng": 72.852 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Tungareshwar Wildlife Sanctuary (East)",
+          "barrier_points": [
+            { "lat": 19.388, "lng": 72.875 },
+            { "lat": 19.398, "lng": 72.876 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "VVMC Ward Density Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Sativali",
+      "sub_region": "Vasai East (VVMC)",
+      "position": {
+        "latitude": 19.404,
+        "longitude": 72.858
+      },
+      "population": {
+        "value": 42000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Industrial and residential corridor along NH-48 (no standalone GeoIQ/Census polygon verified)."
+      },
+      "barriers": [
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.398, "lng": 72.852 },
+            { "lat": 19.41, "lng": 72.853 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Tungareshwar Wildlife Sanctuary (East Foothills)",
+          "barrier_points": [
+            { "lat": 19.398, "lng": 72.872 },
+            { "lat": 19.41, "lng": 72.875 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "VVMC Ward Density Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Nirmal",
+      "sub_region": "Nalasopara West / Coastal Belt (VVMC)",
+      "position": {
+        "latitude": 19.406,
+        "longitude": 72.775
+      },
+      "population": {
+        "value": 13577,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 2.42,
+        "census_2011": 2345,
+        "baseline_estimate": 28000,
+        "notes": "GeoIQ sublocality estimate is 13,577 (density ~5,601/km²). Census 2011 village count was 2,345 (1,265 M / 1,080 F); earlier coastal belt estimate was 28,000."
+      },
+      "barriers": [
+        {
+          "type": "creek",
+          "name": "Arabian Sea & Nirmal/Sopara Creek Wetlands",
+          "barrier_points": [
+            { "lat": 19.398, "lng": 72.765 },
+            { "lat": 19.41, "lng": 72.762 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "GeoIQ (https://geoiq.io/places/Nirmal,-Nalasopara-West/vNCH7VOK15) & Census 2011 via Wikipedia Thane District Villages Table",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Vasai East",
+      "sub_region": "Vasai (VVMC)",
+      "position": {
+        "latitude": 19.391,
+        "longitude": 72.839
+      },
+      "population": {
+        "value": 434282,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 44.08,
+        "baseline_estimate": 190000,
+        "census_2011": null,
+        "notes": "GeoIQ broad locality polygon (44.08 km², density ~9,852/km²) likely encompasses Waliv, Sativali, Dewan Industrial Estate (40,891), and adjacent eastern wards. Earlier narrow core estimate was 190,000."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Western Boundary)",
+          "barrier_points": [
+            { "lat": 19.37, "lng": 72.831 },
+            { "lat": 19.382, "lng": 72.832 },
+            { "lat": 19.395, "lng": 72.825 }
+          ]
+        },
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.375, "lng": 72.852 },
+            { "lat": 19.395, "lng": 72.8515 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Tungareshwar Wildlife Sanctuary",
+          "barrier_points": [
+            { "lat": 19.375, "lng": 72.875 },
+            { "lat": 19.395, "lng": 72.876 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "GeoIQ (https://geoiq.io/places/Vasai-East/o8LZynYDXK) & VVMC Baseline Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Vasai Road W",
+      "sub_region": "Vasai (VVMC)",
+      "position": {
+        "latitude": 19.382,
+        "longitude": 72.828
+      },
+      "population": {
+        "value": 155000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated population around Vasai Road West / Navghar-Manickpur (may overlap with GeoIQ's broad Vasai West locality total of 401,633)."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Eastern Boundary)",
+          "barrier_points": [
+            { "lat": 19.37, "lng": 72.831 },
+            { "lat": 19.382, "lng": 72.832 },
+            { "lat": 19.395, "lng": 72.825 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Vasai Creek (Southern Boundary)",
+          "barrier_points": [
+            { "lat": 19.335, "lng": 72.815 },
+            { "lat": 19.33, "lng": 72.835 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "VVMC Ward Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Vasai West",
+      "sub_region": "Vasai (VVMC)",
+      "position": {
+        "latitude": 19.365,
+        "longitude": 72.805
+      },
+      "population": {
+        "value": 401633,
+        "year": 2024,
+        "is_estimate": true,
+        "baseline_estimate": 140000,
+        "census_2011": null,
+        "notes": "GeoIQ broad locality total covering historic Vasai (Bassein) and western suburban belt. Earlier baseline estimate for the narrower historic/coastal core was 140,000."
+      },
+      "barriers": [
+        {
+          "type": "creek",
+          "name": "Vasai Creek (Southern Boundary)",
+          "barrier_points": [
+            { "lat": 19.33, "lng": 72.79 },
+            { "lat": 19.335, "lng": 72.815 }
+          ]
+        },
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Far East)",
+          "barrier_points": [
+            { "lat": 19.368, "lng": 72.8315 },
+            { "lat": 19.382, "lng": 72.832 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "GeoIQ (https://geoiq.io/places/Vasai-West/m8FmlKPzpQ) & VVMC Baseline Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Naigaon W",
+      "sub_region": "Naigaon (VVMC)",
+      "position": {
+        "latitude": 19.351,
+        "longitude": 72.842
+      },
+      "population": {
+        "value": 45000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated population west of Naigaon Railway Station (station verified at 19.351467 N, 72.846343 E)."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Eastern Boundary)",
+          "barrier_points": [
+            { "lat": 19.342, "lng": 72.8465 },
+            { "lat": 19.3515, "lng": 72.846 },
+            { "lat": 19.362, "lng": 72.843 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Vasai Creek & Salt Pans (South/West)",
+          "barrier_points": [
+            { "lat": 19.333, "lng": 72.832 },
+            { "lat": 19.336, "lng": 72.845 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia (Naigaon) & OpenStreetMap",
+        "population": "VVMC Ward Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Naigaon E",
+      "sub_region": "Naigaon (VVMC)",
+      "position": {
+        "latitude": 19.3515,
+        "longitude": 72.852
+      },
+      "population": {
+        "value": 95000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Rapidly growing residential hub (Sun City / Juchandra / Kaman Road belt)."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Western Boundary) & Vasai-Diva/Roha Line",
+          "barrier_points": [
+            { "lat": 19.342, "lng": 72.8465 },
+            { "lat": 19.3515, "lng": 72.846 }
+          ]
+        },
+        {
+          "type": "highway",
+          "name": "NH-48 (Mumbai-Ahmedabad Highway)",
+          "barrier_points": [
+            { "lat": 19.345, "lng": 72.868 },
+            { "lat": 19.358, "lng": 72.864 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Vasai Creek (South)",
+          "barrier_points": [
+            { "lat": 19.33, "lng": 72.85 },
+            { "lat": 19.328, "lng": 72.865 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia (Naigaon) & OpenStreetMap",
+        "population": "VVMC Ward Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Koliwada",
+      "sub_region": "Vasai West (Koliwada Fishing Village)",
+      "position": {
+        "latitude": 19.3325,
+        "longitude": 72.8015
+      },
+      "population": {
+        "value": 18000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated population of Vasai Koliwada fishing settlement near Vasai Fort/Creek."
+      },
+      "barriers": [
+        {
+          "type": "creek",
+          "name": "Vasai Creek Mouth / Arabian Sea",
+          "barrier_points": [
+            { "lat": 19.329, "lng": 72.798 },
+            { "lat": 19.33, "lng": 72.806 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "Local Settlement Estimate",
+        "barriers": "VVSR Development Plan & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Bhayandar W",
+      "sub_region": "Mira-Bhayandar (MBMC)",
+      "position": {
+        "latitude": 19.308,
+        "longitude": 72.847
+      },
+      "population": {
+        "value": 73004,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 10.43,
+        "baseline_estimate": 185000,
+        "census_2011": null,
+        "notes": "GeoIQ locality estimate (density ~7,002/km²). Earlier proportional share estimate of MBMC (809,378 in 2011 Census) was 185,000; note GeoIQ sum of Bhayandar E/W + Mira Road E is 519,447, indicating tighter polygon boundaries than MBMC municipal totals."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Eastern Boundary)",
+          "barrier_points": [
+            { "lat": 19.298, "lng": 72.852 },
+            { "lat": 19.31, "lng": 72.8515 },
+            { "lat": 19.322, "lng": 72.8505 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Vasai Creek (North) & Gorai/Manori Mangroves (West)",
+          "barrier_points": [
+            { "lat": 19.328, "lng": 72.848 },
+            { "lat": 19.312, "lng": 72.825 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia (Bhayandar: 19.31 N, 72.85 E) & OpenStreetMap",
+        "population": "GeoIQ (https://geoiq.io/places/Bhayandar-West/lwjv5nrnR8) & MBMC Baseline Estimate",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Bhayandar E",
+      "sub_region": "Mira-Bhayandar (MBMC)",
+      "position": {
+        "latitude": 19.309,
+        "longitude": 72.858
+      },
+      "population": {
+        "value": 81034,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 4.25,
+        "baseline_estimate": 230000,
+        "census_2011": null,
+        "notes": "GeoIQ locality estimate for 4.25 km² core (density ~19,080/km²). Earlier proportional estimate covering broader eastern residential/commercial core was 230,000."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Western Boundary)",
+          "barrier_points": [
+            { "lat": 19.298, "lng": 72.852 },
+            { "lat": 19.31, "lng": 72.8515 },
+            { "lat": 19.322, "lng": 72.8505 }
+          ]
+        },
+        {
+          "type": "creek",
+          "name": "Vasai Creek & Thane Creek Mangroves (North/East)",
+          "barrier_points": [
+            { "lat": 19.326, "lng": 72.86 },
+            { "lat": 19.315, "lng": 72.878 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia (Bhayandar) & OpenStreetMap",
+        "population": "GeoIQ (https://geoiq.io/places/Bhayandar-East/wrKGv9wHCO) & MBMC Baseline Estimate",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Dongri",
+      "sub_region": "Mira-Bhayandar West / Uttan Peninsula (MBMC)",
+      "position": {
+        "latitude": 19.2985,
+        "longitude": 72.798
+      },
+      "population": {
+        "value": 16000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated village population on the Dharavi/Uttan peninsula (falls within pincode 401106 Uttan polygon totaling 47,894)."
+      },
+      "barriers": [
+        {
+          "type": "creek",
+          "name": "Arabian Sea Coastline (West/North)",
+          "barrier_points": [
+            { "lat": 19.305, "lng": 72.79 },
+            { "lat": 19.295, "lng": 72.785 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "MBMC Coastal Village Estimate",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Ramdev Park",
+      "sub_region": "Mira Road East (MBMC)",
+      "position": {
+        "latitude": 19.294,
+        "longitude": 72.864
+      },
+      "population": {
+        "value": 40000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated residential locality population nested within Mira Road East."
+      },
+      "barriers": [
+        {
+          "type": "highway",
+          "name": "Western Express Highway / NH-48 (East)",
+          "barrier_points": [
+            { "lat": 19.285, "lng": 72.878 },
+            { "lat": 19.296, "lng": 72.879 }
+          ]
+        },
+        {
+          "type": "railway",
+          "name": "Western Railway Line (West)",
+          "barrier_points": [
+            { "lat": 19.281, "lng": 72.856 },
+            { "lat": 19.294, "lng": 72.8535 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "MBMC Sublocality Estimate",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Mira Road E",
+      "sub_region": "Mira-Bhayandar (MBMC)",
+      "position": {
+        "latitude": 19.2813,
+        "longitude": 72.868
+      },
+      "population": {
+        "value": 365409,
+        "year": 2024,
+        "is_estimate": true,
+        "geoiq_area_km2": 18.09,
+        "baseline_estimate": 390000,
+        "census_2011": null,
+        "notes": "GeoIQ locality estimate for largest urban residential hub in MBMC (density ~20,194/km²); earlier baseline estimate was 390,000."
+      },
+      "barriers": [
+        {
+          "type": "railway",
+          "name": "Western Railway Line (Western Boundary)",
+          "barrier_points": [
+            { "lat": 19.268, "lng": 72.858 },
+            { "lat": 19.2799, "lng": 72.8561 },
+            { "lat": 19.295, "lng": 72.853 }
+          ]
+        },
+        {
+          "type": "highway",
+          "name": "Western Express Highway / NH-48 (Eastern Corridor)",
+          "barrier_points": [
+            { "lat": 19.268, "lng": 72.873 },
+            { "lat": 19.281, "lng": 72.8775 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Sanjay Gandhi National Park (SGNP) Fringe (South-East)",
+          "barrier_points": [
+            { "lat": 19.265, "lng": 72.885 },
+            { "lat": 19.278, "lng": 72.89 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "Wikipedia (Mira Road station: 19.2799 N, 72.8561 E) & OpenStreetMap",
+        "population": "GeoIQ (https://geoiq.io/places/Mira-Road-East/MyzKxvVFwO) & MBMC Baseline Estimate",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Uttan",
+      "sub_region": "Mira-Bhayandar West (MBMC)",
+      "position": {
+        "latitude": 19.276,
+        "longitude": 72.79
+      },
+      "population": {
+        "value": 25000,
+        "year": 2024,
+        "is_estimate": true,
+        "pincode_401106_geoiq": 47894,
+        "pincode_401106_area_km2": 34.68,
+        "census_2011": null,
+        "notes": "Estimated coastal village/township population. Broader GeoIQ pincode 401106 (Uttan peninsula incl. adjacent villages such as Dongri) is 47,894 across 34.68 km²."
+      },
+      "barriers": [
+        {
+          "type": "creek",
+          "name": "Arabian Sea & Gorai/Manori Creek Fringe",
+          "barrier_points": [
+            { "lat": 19.285, "lng": 72.78 },
+            { "lat": 19.27, "lng": 72.782 },
+            { "lat": 19.258, "lng": 72.788 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "MBMC Coastal Ward Estimate & GeoIQ Pincode 401106 (https://geoiq.io/places/401106---Uttan/tDqYoH5mhI)",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    },
+    {
+      "name": "Kashimira",
+      "sub_region": "Mira Road East / Ghodbunder Junction (MBMC)",
+      "position": {
+        "latitude": 19.2705,
+        "longitude": 72.878
+      },
+      "population": {
+        "value": 55000,
+        "year": 2024,
+        "is_estimate": true,
+        "census_2011": null,
+        "notes": "Estimated population at the NH-48 / Ghodbunder Road junction."
+      },
+      "barriers": [
+        {
+          "type": "highway",
+          "name": "NH-48 / Western Express Highway & Ghodbunder Road (SH-42)",
+          "barrier_points": [
+            { "lat": 19.266, "lng": 72.874 },
+            { "lat": 19.271, "lng": 72.879 },
+            { "lat": 19.276, "lng": 72.885 }
+          ]
+        },
+        {
+          "type": "protected_area",
+          "name": "Sanjay Gandhi National Park (SGNP) / Chena Forest Hills",
+          "barrier_points": [
+            { "lat": 19.268, "lng": 72.888 },
+            { "lat": 19.274, "lng": 72.893 }
+          ]
+        }
+      ],
+      "sources": {
+        "position": "OpenStreetMap / Google Maps",
+        "population": "MBMC Ward Estimate",
+        "barriers": "MBMC PLU Report & OpenStreetMap"
+      }
+    }
+  ]
+}
