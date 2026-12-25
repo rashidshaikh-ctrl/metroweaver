@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetroWeaver: Vasai-Virar to Mira-Bhayandar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div><h1>MetroWeaver</h1><p>Vasai-Virar and Mira-Bhayandar metro planner</p></div>
+    <button id="theme">Light / Dark</button>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>Design</h2>
+        <label>Track budget: <b id="budgetValue">80</b> km<input id="budget" type="range" min="30" max="150" value="80"></label>
+        <button id="design" class="primary">Auto-design 3 lines</button>
+        <div class="row">
+          <button data-mode="move" aria-pressed="true">Move station</button>
+          <button data-mode="draw" aria-pressed="false">Draw line</button>
+          <button data-mode="river" aria-pressed="false">Add river</button>
+        </div>
+        <label>Line to draw<select id="line"><option value="0">Line 1 (red)</option><option value="1">Line 2 (green)</option><option value="2">Line 3 (purple)</option></select></label>
+        <p class="hint">Draw line: tap stations in order, tap again to remove.</p>
+        <div class="row"><button id="clear">Clear lines</button><button id="undoRiver">Undo river</button><button id="reset">Reset stations</button></div>
+        <button id="save">Save layout for comparison</button>
+      </section>
+      <section>
+        <h2>Fastest route</h2>
+        <label>From<select id="from"></select></label>
+        <label>To<select id="to"></select></label>
+        <p id="route"></p>
+      </section>
+    </aside>
+    <div class="mapbox">
+      <canvas id="map" aria-label="Metro map"></canvas>
+      <div class="zoom"><button id="zoomIn">+</button><button id="zoomOut">−</button><button id="fit">Fit</button></div>
+      <div class="legend"><span class="l1">Line 1</span><span class="l2">Line 2</span><span class="l3">Line 3</span><span class="w">Water</span><span class="h">Highway</span><span class="f">Forest</span><span>Dashed grey: railway</span></div>
+    </div>
+    <aside>
+      <section>
+        <h2>Network details</h2>
+        <dl>
+          <dt>Average travel time</dt><dd id="time"></dd>
+          <dt>Average train changes</dt><dd id="changes"></dd>
+          <dt>Track used / budget</dt><dd id="used"></dd>
+          <dt>Trips using metro</dt><dd id="share"></dd>
+          <dt>Areas not covered</dt><dd id="unserved"></dd>
+        </dl>
+        <p id="unservedNames" class="hint"></p>
+        <p id="status" class="hint"></p>
+      </section>
+    </aside>
+  </main>
+  <section id="compare" hidden>
+    <h2>Compare layouts</h2>
+    <div class="pair">
+      <div><select id="left" aria-label="First layout"></select><canvas id="leftMap"></canvas></div>
+      <div><select id="right" aria-label="Second layout"></select><canvas id="rightMap"></canvas></div>
+    </div>
+    <table id="table"></table>
+    <button id="forget">Delete saved layouts</button>
+  </section>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+// Main controller: loads the JSON and connects the UI to the algorithms.
+import { toKm, buildBarriers } from './graph.js';
+import { evaluate, trip } from './metrics.js';
+import { design } from './designer.js';
+import { draw, fit, control, LINE_COLORS } from './map.js';
+
+const $ = id => document.getElementById(id);
+const store = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } }
+};
+const app = { mode: 'move', kind: 'hand', layouts: store.get('mw-layouts') || [] };
+
+const city = await fetch('data/city-data.json').then(r => r.json()).catch(e => { $('status').textContent = 'Could not load data/city-data.json. Run through a local server or GitHub Pages.'; throw e; });
+const home = city.locations.map(l => toKm(l.position.latitude, l.position.longitude));
+const state = app.state = {
+  names: city.locations.map(l => l.name), pop: city.locations.map(l => l.population.value),
+  home, pos: home.slice(), barriers: buildBarriers(city), rivers: [], budget: 80, lines: [[], [], []]
+};
+
+app.redraw = () => draw($('map'), state, app.view, { route: app.route });
+app.changed = () => {
+  const t0 = performance.now();
+  const m = evaluate(state);
+  const r = trip(state, +$('from').value, +$('to').value);
+  app.route = r.path;
+  app.redraw();
+  const ms = performance.now() - t0;
+  $('time').textContent = m.time.toFixed(1) + ' min';
+  $('changes').textContent = m.changes.toFixed(2);
+  $('used').textContent = `${m.used.toFixed(1)} / ${state.budget} km`;
+  $('used').classList.toggle('bad', m.used > state.budget);
+  $('share').textContent = Math.round(m.share * 100) + '%';
+  $('unserved').textContent = m.unserved.length;
+  $('unservedNames').textContent = m.unserved.map(i => state.names[i]).join(', ') || 'None';
+  $('status').textContent = `Recalculated and redrawn in ${ms.toFixed(1)} ms`;
+  const steps = r.path.filter((n, i) => i && n.l !== r.path[i - 1].l).map(n => `change to Line ${n.l + 1} at ${state.names[n.s]}`);
+  $('route').textContent = r.path.length
+    ? `${r.time.toFixed(0)} min, ${r.changes} change(s). Board Line ${r.path[0].l + 1} at ${state.names[r.path[0].s]}; ${steps.concat('leave at ' + state.names[r.path.at(-1).s]).join('; ')}. By road: ${r.road.toFixed(0)} min.`
+    : `${r.time.toFixed(0)} min by road, 0 changes. The metro is not faster for this trip.`;
+};
+app.toggle = s => {
+  const line = state.lines[+$('line').value], i = line.indexOf(s);
+  i < 0 ? line.push(s) : line.splice(i, 1);
+  if (app.kind === 'auto') app.kind = 'auto, edited';
+  app.changed();
+};
+
+for (const id of ['from', 'to']) {
+  state.names.forEach((n, i) => $(id).add(new Option(n, i)));
+  $(id).onchange = app.changed;
+}
+$('from').value = state.names.indexOf('Arnala');
+$('to').value = state.names.indexOf('Mira Road E');
+
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  app.mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+$('budget').oninput = e => { state.budget = +e.target.value; $('budgetValue').textContent = state.budget; app.changed(); };
+// The designer runs only when this button is pressed.
+$('design').onclick = () => {
+  $('design').disabled = true; $('design').textContent = 'Designing…';
+  setTimeout(() => {
+    state.lines = design(state); app.kind = 'auto';
+    $('design').disabled = false; $('design').textContent = 'Auto-design 3 lines';
+    app.changed();
+  }, 30);
+};
+$('clear').onclick = () => { state.lines = [[], [], []]; app.kind = 'hand'; app.changed(); };
+$('undoRiver').onclick = () => { state.rivers.pop(); app.changed(); };
+$('reset').onclick = () => { state.pos = state.home.slice(); app.changed(); };
+$('zoomIn').onclick = () => app.zoom(1.25);
+$('zoomOut').onclick = () => app.zoom(0.8);
+$('fit').onclick = () => { app.view = fit($('map'), state.pos); app.redraw(); };
+$('theme').onclick = () => {
+  const dark = document.body.classList.toggle('dark');
+  store.set('mw-dark', dark); app.redraw(); compare();
+};
+
+// Saved layouts keep their own lines, stations, rivers and budget.
+function listLayouts() {
+  for (const id of ['left', 'right']) {
+    const old = $(id).value;
+    $(id).replaceChildren(...app.layouts.map((l, i) => new Option(l.name, i)));
+    $(id).value = old && old < app.layouts.length ? old : Math.max(0, app.layouts.length - (id === 'left' ? 2 : 1));
+  }
+  compare();
+}
+function compare() {
+  $('compare').hidden = !app.layouts.length;
+  if (!app.layouts.length) return;
+  const rows = [['Average travel time (min)', m => m.time.toFixed(1), m => m.time], ['Average train changes', m => m.changes.toFixed(2), m => m.changes],
+    ['Track used / budget (km)', (m, l) => `${m.used.toFixed(1)} / ${l.budget}`], ['Areas not covered', m => m.unserved.length, m => m.unserved.length],
+    ['Overall score (lower is better)', m => m.score.toFixed(1), m => m.score]];
+  const two = ['left', 'right'].map(id => {
+    const l = app.layouts[+$(id).value], s = { ...state, ...l };
+    draw($(id + 'Map'), s, fit($(id + 'Map'), s.pos), { small: true });
+    return { l, m: evaluate(s) };
+  });
+  $('table').innerHTML = rows.map(([label, show, key]) => `<tr><th>${label}</th>${two.map((x, i) =>
+    `<td class="${key && key(x.m) < key(two[1 - i].m) - 0.005 ? 'win' : ''}">${show(x.m, x.l)}</td>`).join('')}</tr>`).join('');
+}
+$('save').onclick = () => {
+  if (!state.lines.some(l => l.length > 1)) { $('status').textContent = 'Draw or design a line before saving.'; return; }
+  const copy = structuredClone({ lines: state.lines, pos: state.pos, rivers: state.rivers, budget: state.budget });
+  app.layouts.push({ ...copy, name: `${app.layouts.length + 1}. ${app.kind}, ${state.budget} km` });
+  store.set('mw-layouts', app.layouts); $('left').replaceChildren(); $('right').replaceChildren(); listLayouts();
+};
+$('forget').onclick = () => { app.layouts = []; store.set('mw-layouts', []); listLayouts(); };
+$('left').onchange = $('right').onchange = compare;
+
+LINE_COLORS.forEach((c, i) => document.documentElement.style.setProperty('--line' + (i + 1), c));
+document.body.classList.toggle('dark', !!store.get('mw-dark'));
+control($('map'), app);
+app.view = fit($('map'), state.pos);
+app.changed();
+listLayouts();
+addEventListener('resize', () => { app.redraw(); compare(); });
