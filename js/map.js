@@ -126,32 +126,55 @@ export function fit(canvas, points) {
 
 export function control(canvas, app) {
   let drag = null;
+  const fingers = new Map(); // touches on the map, used for pinch zoom
+  const pair = () => { const [a, b] = [...fingers.values()]; return { gap: dist(a, b) || 1, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; };
   const at = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const world = ([x, y]) => [(x - app.view.x) / app.view.k, (y - app.view.y) / app.view.k];
   canvas.onpointerdown = e => {
-    if (drag) return; // ignore a second finger
     canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, at(e));
+    if (fingers.size > 1) { // second finger: undo whatever the first one started, then pinch
+      if (drag?.river) { app.state.rivers.pop(); app.changed(); }
+      if (drag?.from) { app.state.pos[drag.s] = drag.from; app.changed(); }
+      drag = null;
+      return;
+    }
     app.snapshot();
     const screen = at(e), p = world(screen);
     const s = app.state.pos.findIndex(q => dist(p, q) * app.view.k < 12);
     if (app.mode === 'river') { drag = { river: [p] }; app.state.rivers.push(drag.river); }
-    else if (app.mode === 'draw' && s >= 0) app.toggle(s);
-    else if (app.mode === 'move' && s >= 0) drag = { s };
+    else if (app.mode === 'draw' && s >= 0) drag = { tap: s, start: screen };
+    else if (app.mode === 'move' && s >= 0) drag = { s, from: app.state.pos[s] };
     else drag = { pan: screen };
   };
   canvas.onpointermove = e => {
+    if (!fingers.has(e.pointerId)) return;
+    if (fingers.size > 1) {
+      const old = pair(); fingers.set(e.pointerId, at(e)); const now = pair();
+      app.view.x += now.mid[0] - old.mid[0]; app.view.y += now.mid[1] - old.mid[1];
+      app.zoom(now.gap / old.gap, now.mid);
+      return;
+    }
+    fingers.set(e.pointerId, at(e));
     if (!drag) return;
     const screen = at(e), p = world(screen);
+    if (drag.tap !== undefined) { // a tap that turns into a swipe pans the map
+      if (dist(screen, drag.start) > 10) drag = { pan: screen };
+      return;
+    }
     if (drag.river) { if (dist(p, drag.river.at(-1)) > 0.3) { drag.river.push(p); app.changed(); } }
     else if (drag.pan) { app.view.x += screen[0] - drag.pan[0]; app.view.y += screen[1] - drag.pan[1]; drag.pan = screen; app.redraw(); }
     else if (!app.blocked(p)) { app.state.pos[drag.s] = p; app.changed(); }
   };
-  canvas.onpointerup = canvas.onpointercancel = () => {
+  canvas.onpointerup = canvas.onpointercancel = e => {
+    fingers.delete(e.pointerId);
+    if (drag?.tap !== undefined && e.type === 'pointerup') app.toggle(drag.tap);
     if (drag?.river && drag.river.length < 2) { app.state.rivers.pop(); app.changed(); }
-    drag = null;
+    drag = fingers.size === 1 ? { pan: [...fingers.values()][0] } : null;
   };
   app.zoom = (f, [x, y] = [canvas.clientWidth / 2, canvas.clientHeight / 2]) => {
     const v = app.view;
+    f = Math.min(200, Math.max(3, v.k * f)) / v.k; // keep the zoom within useful limits
     app.view = { k: v.k * f, x: x - (x - v.x) * f, y: y - (y - v.y) * f };
     app.redraw();
   };
