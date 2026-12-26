@@ -126,19 +126,12 @@ export function fit(canvas, points) {
 
 export function control(canvas, app) {
   let drag = null;
-  const fingers = new Map(); // touches on the map, used for pinch zoom
-  const pair = () => { const [a, b] = [...fingers.values()]; return { gap: dist(a, b) || 1, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; };
+  let pinch = null; // two-finger gesture in progress
   const at = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const world = ([x, y]) => [(x - app.view.x) / app.view.k, (y - app.view.y) / app.view.k];
   canvas.onpointerdown = e => {
+    if (!e.isPrimary || pinch) return;
     canvas.setPointerCapture(e.pointerId);
-    fingers.set(e.pointerId, at(e));
-    if (fingers.size > 1) { // second finger: undo whatever the first one started, then pinch
-      if (drag?.river) { app.state.rivers.pop(); app.changed(); }
-      if (drag?.from) { app.state.pos[drag.s] = drag.from; app.changed(); }
-      drag = null;
-      return;
-    }
     app.snapshot();
     const screen = at(e), p = world(screen);
     const s = app.state.pos.findIndex(q => dist(p, q) * app.view.k < 12);
@@ -148,15 +141,7 @@ export function control(canvas, app) {
     else drag = { pan: screen };
   };
   canvas.onpointermove = e => {
-    if (!fingers.has(e.pointerId)) return;
-    if (fingers.size > 1) {
-      const old = pair(); fingers.set(e.pointerId, at(e)); const now = pair();
-      app.view.x += now.mid[0] - old.mid[0]; app.view.y += now.mid[1] - old.mid[1];
-      app.zoom(now.gap / old.gap, now.mid);
-      return;
-    }
-    fingers.set(e.pointerId, at(e));
-    if (!drag) return;
+    if (!e.isPrimary || pinch || !drag) return;
     const screen = at(e), p = world(screen);
     if (drag.tap !== undefined) { // a tap that turns into a swipe pans the map
       if (dist(screen, drag.start) > 10) drag = { pan: screen };
@@ -167,10 +152,10 @@ export function control(canvas, app) {
     else if (!app.blocked(p)) { app.state.pos[drag.s] = p; app.changed(); }
   };
   canvas.onpointerup = canvas.onpointercancel = e => {
-    fingers.delete(e.pointerId);
+    if (!e.isPrimary) return;
     if (drag?.tap !== undefined && e.type === 'pointerup') app.toggle(drag.tap);
     if (drag?.river && drag.river.length < 2) { app.state.rivers.pop(); app.changed(); }
-    drag = fingers.size === 1 ? { pan: [...fingers.values()][0] } : null;
+    drag = null;
   };
   app.zoom = (f, [x, y] = [canvas.clientWidth / 2, canvas.clientHeight / 2]) => {
     const v = app.view;
@@ -178,5 +163,27 @@ export function control(canvas, app) {
     app.view = { k: v.k * f, x: x - (x - v.x) * f, y: y - (y - v.y) * f };
     app.redraw();
   };
+  // Pinch zoom uses touch events, which phone browsers report reliably for two fingers.
+  const measure = ([a, b]) => { const p = at(a), q = at(b); return { gap: dist(p, q) || 1, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] }; };
+  const touch = e => {
+    e.preventDefault(); // stop the browser zooming or scrolling the page instead
+    if (e.touches.length < 2) { pinch = null; return; }
+    const now = measure(e.touches);
+    if (!pinch) { // undo whatever the first finger started
+      if (drag?.river) { app.state.rivers.pop(); app.changed(); }
+      if (drag?.from) { app.state.pos[drag.s] = drag.from; app.changed(); }
+      drag = null;
+    } else {
+      app.view.x += now.mid[0] - pinch.mid[0]; app.view.y += now.mid[1] - pinch.mid[1];
+      app.zoom(now.gap / pinch.gap, now.mid);
+    }
+    pinch = now;
+  };
+  canvas.addEventListener('touchstart', touch, { passive: false });
+  canvas.addEventListener('touchmove', touch, { passive: false });
+  const lift = e => { if (e.touches.length < 2) pinch = null; };
+  canvas.addEventListener('touchend', lift);
+  canvas.addEventListener('touchcancel', lift);
+  for (const type of ['gesturestart', 'gesturechange']) canvas.addEventListener(type, e => e.preventDefault()); // iPhone Safari
   canvas.onwheel = e => { e.preventDefault(); app.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, at(e)); };
 }
