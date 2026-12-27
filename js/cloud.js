@@ -1,9 +1,9 @@
 // Online storage for saved layouts, using Supabase's REST API.
-import { https://odibugrqastrlwjmyzgw.supabase.co , sb_publishable_fTD-MtYYYt7xdEp-womBvg_lyiFPyBe } from './cloud-config.js';
+import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js';
 
-export const enabled = !!(https://odibugrqastrlwjmyzgw.supabase.co && sb_publishable_fTD-MtYYYt7xdEp-womBvg_lyiFPyBe);
+export const enabled = !!(SUPABASE_URL && SUPABASE_KEY);
 async function call(path, options = {}) {
-  const res = await fetch(`${https://odibugrqastrlwjmyzgw.supabase.co}/rest/v1/${path}`, {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...options, signal: AbortSignal.timeout(8000),
     headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }
   });
