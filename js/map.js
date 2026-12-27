@@ -1,6 +1,6 @@
 // Canvas rendering plus pointer input: drag stations, draw lines and rivers, pan and zoom.
 import { dist, cost, track } from './graph.js';
-export const LINE_COLORS = ['#d6334c', '#0f8a72', '#7c52c4'];
+export const LINE_COLORS = ['#F97316', '#60A5FA', '#4ADE80'];
 
 let links, linksFor; // schematic local roads, worked out once
 function localRoads(state) {

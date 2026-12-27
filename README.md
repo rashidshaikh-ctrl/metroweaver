@@ -1,7 +1,7 @@
 # MetroWeaver
 Design 3 metro lines for Vasai-Virar and Mira-Bhayandar within a track budget.
 
-**Live demo:** https://rashidshaikh-ctrl.github.io/metroweaver/
+**Live demo:** https://YOUR-USERNAME.github.io/metroweaver/
 
 ## Run it
 `python3 -m http.server` in this folder, then open http://localhost:8000.
@@ -27,3 +27,11 @@ GitHub: Settings > Pages > Deploy from a branch > main, / (root).
 - The sea/coast is not treated as an obstacle.
 - Road trips use the same geometry as track, not a real road network.
 - The designer is a heuristic, not a proven best network.
+
+## Online saving (Supabase)
+1. Create a free project at https://supabase.com.
+2. In SQL Editor, run `supabase.sql`.
+3. Copy the project URL and the publishable (or anon) key into `js/cloud-config.js`. Never use the secret/service_role key.
+4. Commit and push.
+
+Saved layouts are shared: every visitor can see them and add their own. "Delete my saved layouts" removes only those saved from your device. Without setup, or offline, layouts stay in the browser.

@@ -3,6 +3,7 @@ import { toKm, buildBarriers } from './graph.js';
 import { evaluate, trip } from './metrics.js';
 import { inside } from './graph.js';
 import { draw, fit, control, LINE_COLORS } from './map.js';
+import * as cloud from './cloud.js';
 
 const $ = id => document.getElementById(id);
 const store = {
@@ -16,6 +17,24 @@ const valid = l => l && typeof l.name === 'string' && Number.isFinite(l.budget) 
   && Array.isArray(l.rivers) && l.rivers.every(r => Array.isArray(r) && r.every(point));
 const saved = store.get('mw-layouts');
 app.layouts = Array.isArray(saved) ? saved.filter(valid) : [];
+app.layouts.forEach(l => l.id ||= crypto.randomUUID());
+let owner = store.get('mw-owner'); // identifies this device, so it can delete its own layouts
+if (typeof owner !== 'string') store.set('mw-owner', owner = crypto.randomUUID());
+document.body.classList.toggle('dark', !!store.get('mw-dark'));
+
+const note = text => { $('sync').textContent = text; };
+// Upload anything not yet online, then show the shared list from the server.
+async function sync() {
+  if (!cloud.enabled) return note('Online saving is not set up: layouts stay on this device.');
+  try {
+    for (const l of app.layouts.filter(x => !x.synced)) { await cloud.save(owner, l); l.synced = true; }
+    const online = (await cloud.load()).filter(valid);
+    app.layouts = [...online, ...app.layouts.filter(x => !x.synced)];
+    store.set('mw-layouts', app.layouts);
+    $('left').replaceChildren(); $('right').replaceChildren(); listLayouts();
+    note('Saved layouts are online.');
+  } catch { note('Could not reach online storage. Layouts are kept on this device and will upload later.'); }
+}
 
 const city = await fetch('data/city-data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   if (!d?.locations?.length || !d.locations.every(l => l.name && Number.isFinite(l.position?.latitude) && Number.isFinite(l.position?.longitude) && l.population?.value > 0 && Array.isArray(l.barriers))) throw new Error('Invalid data');
@@ -143,20 +162,26 @@ $('save').onclick = () => {
   if (!state.lines.some(l => l.length > 1)) { $('status').textContent = 'Draw or design a line before saving.'; return; }
   $('status').textContent = 'Layout saved. Open Compare to see it.';
   const copy = structuredClone({ lines: state.lines, pos: state.pos, rivers: state.rivers, budget: state.budget });
-  app.layouts.push({ ...copy, name: `${app.layouts.length + 1}. ${app.kind}, ${state.budget} km` });
-  if (!store.set('mw-layouts', app.layouts)) $('status').textContent = 'Storage unavailable: layout kept for this visit only.'; $('left').replaceChildren(); $('right').replaceChildren(); listLayouts();
+  app.layouts.push({ ...copy, id: crypto.randomUUID(), name: `${app.layouts.length + 1}. ${app.kind}, ${state.budget} km` });
+  if (!store.set('mw-layouts', app.layouts)) $('status').textContent = 'Storage unavailable: layout kept for this visit only.'; $('left').replaceChildren(); $('right').replaceChildren(); listLayouts(); sync();
 };
-$('forget').onclick = () => { app.layouts = []; store.set('mw-layouts', []); listLayouts(); };
+$('forget').onclick = async () => {
+  if (cloud.enabled) {
+    try { await cloud.removeMine(owner); } catch { return note('Could not delete while offline. Try again.'); }
+  }
+  app.layouts = []; store.set('mw-layouts', []); listLayouts(); sync();
+};
 $('left').onchange = $('right').onchange = compare;
 
 LINE_COLORS.forEach((c, i) => document.documentElement.style.setProperty('--line' + (i + 1), c));
-document.body.classList.toggle('dark', !!store.get('mw-dark'));
 control($('map'), app);
 app.view = fit($('map'), state.pos);
 app.changed();
 listLayouts();
 setMode('move');
 setTab('map');
+sync();
+addEventListener('online', sync);
 addEventListener('resize', () => { app.redraw(); if (app.tab === 'compare') compare(); });
 
 // Refit the map when its width changes (rotation, window resize).
