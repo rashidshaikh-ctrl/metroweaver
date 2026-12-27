@@ -1,7 +1,7 @@
 # MetroWeaver
 Design 3 metro lines for Vasai-Virar and Mira-Bhayandar within a track budget.
 
-**Live demo:** https://YOUR-USERNAME.github.io/metroweaver/
+**Live demo:** https://rashidshaikh-ctrl.github.io/metroweaver/
 
 ## Run it
 `python3 -m http.server` in this folder, then open http://localhost:8000.
