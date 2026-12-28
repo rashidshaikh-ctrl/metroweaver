@@ -1,7 +1,7 @@
 MetroWeaver
 Design 3 metro lines for Vasai-Virar and Mira-Bhayandar within a track budget.
-NOTE: The color sceheme has been changed it's a bit different from the demo video
 
+NOTE: The color sceheme has been changed it's a bit different from the demo video
 Live demo: https://rashidshaikh-ctrl.github.io/metroweaver/
 
 ## Rules of the model (edit `RULES` in `js/graph.js`)
@@ -15,12 +15,5 @@ Live demo: https://rashidshaikh-ctrl.github.io/metroweaver/
 - Nested areas are subtracted from the broader one (see `NESTED` in `js/metrics.js`). Some nestings are only "likely" or "may" in the data notes.
 - Score (lower is better) = time + 2 x changes x metro share + 40 x uncovered population share.
 - Only Arnala's figure is census-based (2011); the rest are 2024 estimates.
-
-## Limits
-- Barrier shapes are approximated from a few sample points.
-- The sea/coast is not treated as an obstacle.
-- Road trips use the same geometry as track, not a real road network.
-- The designer is a heuristic, not a proven best network.
-
 
 Saved layouts are shared: every visitor can see them and add their own. "Delete my saved layouts" removes only those saved from your device. Without setup, or offline, layouts stay in the browser.
